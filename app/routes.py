@@ -17,6 +17,7 @@ main = Blueprint("main", __name__)
 # Home
 @main.route("/")
 def index():
+    """Render the application homepage."""
     
     # Fetch the single most recent entry from the MongoDB.
     latest = collection.find_one(sort=[("date", -1)])
@@ -46,7 +47,8 @@ def index():
 # Analytics
 @main.route("/trends")
 def trends():
-    
+    """Display population trend analytics."""
+
     # Get summary as Pandas
     df = trend_summary().to_pandas()
 
@@ -103,7 +105,8 @@ def trends():
 # Maps
 @main.route("/maps")
 def maps():
-    
+    """Render regional population maps."""
+
     # Generate static populations and change map.
     plot_population_map()
     plot_percentage_change_map()
@@ -112,7 +115,8 @@ def maps():
 # UI using Plotly.
 @main.route("/interactive-map")
 def interactive_map():
-    
+    """Render the interactive population map."""
+
     # Build Plotly/JSON map for frontend interactivity (Flask)
     fig = build_interactive_toggle_map()
     graph_json = fig.to_json()

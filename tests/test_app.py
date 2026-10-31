@@ -7,13 +7,13 @@ import pytest
 def client(mocker):
     """Configure a clean test client for API and Route testing."""
 
-    # 1. Create a fake collection with data that matches your route's needs
+    # Create a fake collection with data that matches your route's needs
     mock_col = mongomock.MongoClient().db.collection
     mock_col.insert_one(
         {"date": "2024-01-01", "population": 68000000, "region_name": "United Kingdom"}
     )
 
-    # 2. Mock 'trend_summary' so it doesn't try to hit the DB either
+    # Mock 'trend_summary' so it doesn't try to hit the DB either
     # Return a small Polars DataFrame since the route expects one
     mock_df = pl.DataFrame(
         {
@@ -24,7 +24,7 @@ def client(mocker):
         }
     )
 
-    # 3. APPLY PATCHES BEFORE IMPORTING THE APP
+    # APPLY PATCHES BEFORE IMPORTING THE APP
     mocker.patch("app.routes.collection", mock_col)
     mocker.patch("app.routes.trend_summary", return_value=mock_df)
 

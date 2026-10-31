@@ -6,6 +6,8 @@ client = MongoClient(MONGO_URI)
 db = client["uk_population_tracker"]
 
 def get_db():
+    """Return the database instance."""
+
     return db
 
 collection = db["snapshots"]

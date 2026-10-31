@@ -65,6 +65,8 @@ def plot_population_map():
     _fig, ax = plt.subplots(1, 1, figsize=(10, 10))
 
     def millions_formatter_func(x, pos):
+        """Format population values as millions."""
+
         return f"{x*1e-6:.1f}M"
 
         merged.plot(

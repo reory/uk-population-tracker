@@ -1,6 +1,6 @@
 # 🗺️ UK Population Tracker GB
 
-- An end-to-end data engineering and visualization platform that transforms raw UK     population data into actionable geographic insights.
+- An end-to-end data engineering and visualisation platform that transforms raw UK     population data into actionable geographic insights.
 
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Repo Size](https://img.shields.io/github/repo-size/reory/uk-population-tracker?cacheSeconds=60)
@@ -19,18 +19,58 @@
 
 ---
 
+## 🚨 The Problem
+
+Population data is often spread across multiple
+datasets and difficult to visualise spatially.
+
+Understanding regional growth trends can require
+significant manual analysis and data preparation.
+
+## ✅ The Solution
+
+UK Population Tracker transforms raw population
+data into interactive dashboards, charts, and
+geospatial maps that reveal trends across regions
+of the United Kingdom.
+
+---
+
+## 📑 Table of Contents
+
+| 📊 Section | 📊 Description |
+|------------|----------------|
+| [Features](#-features) | Core functionality and capabilities |
+| [Gallery & Interface](#-gallery--interface) | Example maps, charts, and dashboards |
+| [Project Demo](#-project-demo) | Demo of the UI in action |
+| [Project Structure](#-project-structure) | Repository layout and architecture |
+| [Installation & Setup](#️-installation--setup) | Environment setup and dependencies |
+| [Testing](#-testing) | Test suite and validation |
+| [Roadmap Features](#️-roadmap-features) | Planned enhancements |
+
+---
+
 ## 🚀 Features
 
 - Full-Stack Pipeline: Built a complete data flow using Python to process ONS data and MongoDB for persistent storage.
 
-- Geospatial Intelligence: Integrated Geopandas and Matplotlib to generate high-fidelity choropleth maps with custom silver-on-charcoal styling.
+- Geospatial Intelligence: Integrated Geopandas and Matplotlib to generate interactive choropleth maps with custom silver-on-charcoal styling.
 
 - Interactive Analytics: Developed a dynamic dashboard using Flask and Plotly, allowing users to toggle between population totals, net changes, and percentage shifts.
 
-- Responsive UI: Crafted a sleek "Dark Mode" interface featuring Hero Stat Cards that provide an instant narrative of the UK's top-performing regions.
+- Responsive UI: Crafted a sleek "Dark Mode" interface featuring Hero Stat Cards that provide a quick overview of regional population trends.
 
-<details>
-  <summary>📸 Gallery & Interface</summary>
+- Latest Snapshot: Real-time retrieval of the most recent database entry.
+
+- Multi-View Maps: Static regional analysis with formatted "Millions" labels for report-ready exports.
+
+- Interactive Drill-Down: Hover-enabled Plotly maps for granular data exploration.
+
+- Automated Pipeline: Custom processing modules that handle data cleaning and map generation in one command.
+
+---
+
+## 📸 Gallery & Interface
 
 Below are snapshots of the application in action, highlighting the Dark/Silver aesthetic and the interactive data layers.
 
@@ -53,8 +93,6 @@ Below are snapshots of the application in action, highlighting the Dark/Silver a
 ![Interactve Map](screenshots/3.png)
 ![Interactive Map](screenshots/2.png)
 
-</details>
-
 ---
 
 ## 🎥 Project Demo
@@ -71,6 +109,57 @@ See the **Interactive UK Population Tracker** in action. This video demonstrates
 
 ---
 
+## 📁 Project Structure
+
+```Plaintext
+uk-population-tracker/
+│
+├── app/
+│   ├── routes.py              # Application routes and web endpoints
+│   ├── templates/             # HTML templates
+│   └── static/                # CSS, images, and frontend assets
+│
+├── data/
+│   ├── geography/             # UK geographic boundary datasets
+│   └── uk_population_tracker.snapshots.json # Historical snapshot data
+│
+├── data_generation/
+│   ├── generate_population.py # Population data generator
+│   └── regions.py             # Regional definitions and helpers
+│
+├── processing/
+│   ├── load_population.py     # Data loading pipeline
+│   ├── summary.py             # Population summaries
+│   ├── trends.py              # Growth and trend analysis
+│   ├── map_regions.py         # Regional mapping logic
+│   ├── monthly_runner.py      # Automated processing workflow
+│   ├── summary.py             # Regional and national population calculations
+│   ├── trends.py              # Population growth and change analysis
+│   └── wide_format.py         # Data for reporting and charts
+│
+├── visualisation/
+│   ├── line_charts.py         # Trend visualisations
+│   └── plotly_maps.py         # Interactive map generation
+│
+├── tests/                     # Pytest suite
+|   ├── test_conftest.py
+│   ├── test_app.py
+│   ├── test_database.py
+│   ├── test_infra.py
+│   └── test_mongo_conn.py
+│
+├── screenshots/              # Documentation screenshots
+├── demo.mp4.                 # Demo of the App UI
+├── run.py                    # Application entry point
+├── requirements.txt          # Project dependencies
+├── pytest.ini                # Pytest config file
+├── README.md                 # Project documentation
+├── LICENSE.md                # MIT license
+└── CONTRIBUTING.md           # Contribution guidelines
+```
+
+---
+
 ## ⚙️ Installation & Setup
 
 Follow these steps to get the environment running locally using Git Bash:
@@ -78,7 +167,7 @@ Follow these steps to get the environment running locally using Git Bash:
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/reory/uk-population-tracker.git](https://github.com/reory/uk-population-tracker.git)
+git clone https://github.com/reory/uk-population-tracker.git
 cd uk-population-tracker
 ```
 
@@ -98,7 +187,7 @@ source venv/Scripts/activate
 pip install -r requirements.txt
 ```
 
-### 5. Data Initialization (Faker & Mimesis)
+### 5. Data Initialisation (Faker & Mimesis)
 Run the ingestion script to generate the synthetic dataset, inject noise, and populate your MongoDB instance:
 ```Bash
 python -m processing.mongo_client
@@ -137,7 +226,7 @@ To skip live database checks:
 
 - Synthetic Data Generation: **Faker:** Used to generate a baseline of realistic regional entities and metadata.
 
-- **Mimesis:** Leveraged for high-performance generation of large-scale population sets.
+- **Mimesis:** Generate large synthetic population sets.
 
 - Data Augmentation: Applied custom Noise Injection algorithms to baseline data to simulate realistic percentage changes and growth fluctuations over a multi-year timeline.
 
@@ -146,41 +235,6 @@ To skip live database checks:
 - Geospatial: **Geopandas, Shapely**
 
 - Frontend: **HTML5, CSS3, Plotly.js**
-
-</details>
-
----
-
-<details>
-  <summary>📊 Key Features</summary>
-
-- Latest Snapshot: Real-time retrieval of the most recent database entry.
-
-- Multi-View Maps: Static regional analysis with formatted "Millions" labels for report-ready exports.
-
-- Interactive Drill-Down: Hover-enabled Plotly maps for granular data exploration.
-
-- Automated Pipeline: Custom processing modules that handle data cleaning and map generation in one command.
-
-</details>
-
----
-
-<details>
-  <summary>🗺️ V2 Roadmap (The Drill-Down)</summary>
-
-The next phase of the project focuses on Granular Urban Analytics:
-
-- City Drill-Downs: Users will be able to click on a region (starting with London) to explore a new layer of data.
-
-- Borough-Level Mapping: Integration of ONS Local Authority District (LAD) GeoPackages to map the 32 London Boroughs.
-
-- Urban Comparison: Expanding the drill-down feature to other major UK cities like Manchester, Birmingham, and Leeds.
-
-- Predictive Modeling: Using historical trends to forecast population growth over the next 5 years.
-
-- Use prophet along with pandas for high quality forecasting for data.
-
 </details>
 
 ---
@@ -189,7 +243,7 @@ The next phase of the project focuses on Granular Urban Analytics:
   <summary>📝 Notes</summary>
 
 * **Data Privacy:** All data used in this demonstration is synthetically generated via Faker and Mimesis. No real ONS individual records were accessed or stored.
-* **Performance:** By utilizing Polars for the initial data joins and aggregation, the pipeline is capable of handling millions of rows while maintaining a sub-second response time for the dashboard.
+* **Performance:** By utilising Polars for the initial data joins and aggregation, the pipeline is capable of handling millions of rows while maintaining a sub-second response time for the dashboard.
 * **Compatibility:** Designed for modern browsers. Best viewed in Chrome or Edge for full Plotly interactivity.
 
 </details>
@@ -204,6 +258,16 @@ The next phase of the project focuses on Granular Urban Analytics:
 * **Showcase Viewers:** Thank you for taking the time to explore this project! Feedback is always welcome.
 
 </details>
+
+---
+
+## 🛣️ Roadmap Features
+
+- [ ] City Drill-Downs: Users will be able to click on a region (starting with London) to explore a new layer of data.
+- [ ] Borough-Level Mapping: Integration of ONS Local Authority District (LAD) GeoPackages to map the 32 London Boroughs.
+- [ ] Urban Comparison: Expanding the drill-down feature to other major UK cities like Manchester, Birmingham, and Leeds.
+- [ ] Predictive Modeling: Using historical trends to forecast population growth over the next 5 years.
+- [ ] Use prophet along with pandas for high quality forecasting for data.
 
 ---
 
