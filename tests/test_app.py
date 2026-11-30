@@ -30,6 +30,8 @@ def client(mocker):
 
     # Mock chart object with .to_html()
     class FakeFig:
+        """Provide a mock chart object for testing."""
+
         def to_html(self, full_html=False):
             return "<div>fake chart</div>"
 

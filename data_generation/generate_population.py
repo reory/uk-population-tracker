@@ -1,8 +1,9 @@
 import random
 from datetime import datetime, timezone
 
-from data_generation.regions import UK_REGIONS
 from processing.mongo_client import get_db
+
+from data_generation.regions import UK_REGIONS
 
 
 def generate_population_snapshot():

@@ -1,15 +1,14 @@
 import random
 from datetime import datetime
 
+from data_generation.regions import UK_REGIONS
 from faker import Faker
 from mimesis import Numeric
 
-from data_generation.regions import UK_REGIONS
-
-# Initialize Faker to generate realistic synthetic data for testing.
+# Initialise Faker to generate realistic synthetic data for testing.
 fake = Faker()
 
-# Initialize numeric utility for consistent data formatting.
+# Initialise numeric utility for consistent data formatting.
 numeric = Numeric()
 
 # Realistic Baseline populations (ONS sourced.)

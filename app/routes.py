@@ -1,6 +1,5 @@
 import plotly.express as px
 from flask import Blueprint, render_template
-
 from processing.map_regions import plot_percentage_change_map, plot_population_map
 from processing.mongo_client import collection
 from processing.summary import trend_summary
@@ -92,7 +91,7 @@ def trends():
     # This "injects" it directly into an existing dashboard template
     line_chart_html = line_fig.to_html(full_html=False)
     
-    # Converts the summarized trend data into a list of dictionaries.
+    # Converts the summarised trend data into a list of dictionaries.
     summary_list = df.to_dict(orient="records")
 
     return render_template(
