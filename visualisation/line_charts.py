@@ -9,9 +9,25 @@ def population_line_chart():
     # Load data from MongoDB
     df = load_population_snapshots()
 
+    # Sanity check that expected columns exist
+    required_columns = {
+        "date",
+        "region_code",
+        "population",
+    }
+
+    missing = required_columns - set(df.columns)
+
+    if missing:
+        raise ValueError(
+            f"population_line_chart() requires columns "
+            f"{sorted(required_columns)} but is missing "
+            f"{sorted(missing)}. Available columns: {df.columns}"
+        )
+
     # Sort by date to ensure the lines draw chronologically
     # Use both region and date for a perfectly ordered dataframe
-    df = df.sort(["region_name", "date"])
+    df = df.sort(["region_code", "date"])
     
     # Convert to Pandas for Plotly compatibility
     df_pandas = df.to_pandas()
@@ -21,7 +37,7 @@ def population_line_chart():
         df_pandas,
         x="date",
         y="population",
-        color="region_name",
+        color="region_code",
         markers=True,
         title="Historical Population Growth",
         template="plotly_dark"
