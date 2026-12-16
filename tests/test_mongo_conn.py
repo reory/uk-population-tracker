@@ -1,7 +1,8 @@
 import pytest
-from processing.mongo_client import MONGO_URI
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
+
+from processing.mongo_client import MONGO_URI
 
 # This test is to verify the actual connection from the database to the rest of
 # the app is solid.

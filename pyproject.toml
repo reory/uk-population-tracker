@@ -1,0 +1,51 @@
+[project]
+name = "uk-population-tracker"
+version = "0.1.0"
+description = "An end-to-end population analytics platform that generates synthetic UK regional population data."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "faker==40.23.0",
+    "flask==3.1.3",
+    "geopandas==1.1.3",
+    "matplotlib==3.10.9",
+    "numpy==2.2.6",
+    "plotly==6.8.0",
+    "polars==1.41.2",
+    "pyarrow==24.0.0",
+    "pymongo==4.17.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.155.2",
+    "mongomock==4.3.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+]
+
+[tool.pytest.ini_options]
+
+# Include the project root directory in Python's import path
+pythonpath = ["."]
+
+# Directory containing the test suite
+testpaths = ["tests"]
+
+# Default pytest options
+addopts = [
+    "-v",
+    "--tb=short",
+    "--cov=app",
+    "--cov=processing",
+    "--cov=data_generation",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+]
+
+# Custom pytest markers
+markers = [
+    "skip: marks tests as skipped (deselect with '-m \"not skip\"')",
+    "live: marks tests that require a real database (run with 'pytest -m live')",
+]

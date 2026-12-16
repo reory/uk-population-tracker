@@ -1,4 +1,5 @@
 import plotly.express as px
+
 from processing.load_population import load_population_snapshots
 
 

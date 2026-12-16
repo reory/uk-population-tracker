@@ -142,7 +142,7 @@ cd uk-population-tracker
 ### 2. Create a Virtual Environment
 
 ```bash
-python -m venv venv
+uv -m venv .venv
 ```
 
 Activate:
@@ -150,19 +150,19 @@ Activate:
 #### Windows
 
 ```powershell
-venv\Scripts\activate
+.venv\Scripts\activate
 ```
 
 #### Linux / Mac
 
 ```bash
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ### 3. Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ### 4. Install and Start MongoDB
@@ -254,7 +254,7 @@ app/static/images/percentage_change_map.png
 ## 🚀 Launch the Dashboard
 
 ```bash
-python run.py
+uv run python run.py
 ```
 
 Open:
@@ -323,7 +323,7 @@ uk-population-tracker/
 ├── tests/
 ├── screenshots/
 ├── run.py
-├── requirements.txt
+├── pyproject.toml
 ├── README.md
 └── CONTRIBUTING.md
 ```
@@ -339,7 +339,7 @@ uk-population-tracker/
 Run the full test suite:
 
 ```bash
-pytest
+uv run pytest
 ```
 
 Skip live MongoDB tests:

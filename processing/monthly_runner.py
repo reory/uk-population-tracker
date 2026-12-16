@@ -1,5 +1,5 @@
 import random
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from processing.generator import baselines, growth_ranges, numeric
 from processing.mongo_client import collection
@@ -19,7 +19,7 @@ def generate_next_month():
 
     if latest is None:
         current_baselines = baselines
-        date = datetime(2024, 1, 1, tzinfo=timezone.utc)
+        date = datetime(2024, 1, 1, tzinfo=UTC)
     else:
         current_baselines = {
             item["region_code"]: item["population"]
@@ -34,7 +34,7 @@ def generate_next_month():
             month = 1
             year += 1
 
-        date = datetime(year, month, 1, tzinfo=timezone.utc)
+        date = datetime(year, month, 1, tzinfo=UTC)
 
     snapshot = []
 

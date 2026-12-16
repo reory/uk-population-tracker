@@ -2,6 +2,7 @@ import json
 
 import geopandas as gpd
 import plotly.graph_objects as go
+
 from processing.summary import trend_summary
 
 

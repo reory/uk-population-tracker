@@ -86,14 +86,14 @@ venv\Scripts\activate
 #### Linux / Mac
 
 ```bash
-python -m venv venv
-source venv/bin/activate
+uv venv .venv
+source .venv/bin/activate
 ```
 
 ### Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ### Install MongoDB
@@ -203,7 +203,7 @@ Understanding this flow will make debugging and feature development much easier.
 Run the complete test suite:
 
 ```bash
-pytest
+uv run pytest
 ```
 
 Skip live MongoDB connectivity tests:
@@ -215,13 +215,13 @@ pytest -m "not live"
 Run an individual test file:
 
 ```bash
-pytest tests/test_database.py
+uv run pytest tests/test_database.py
 ```
 
 Before opening a pull request:
 
 ```bash
-pytest
+uv run pytest
 ```
 
 should complete successfully.
@@ -241,7 +241,7 @@ git checkout -b feature/my-improvement
 4. Run tests.
 
 ```bash
-pytest
+uv run pytest
 ```
 
 5. Commit with a clear commit message.

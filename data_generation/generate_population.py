@@ -1,9 +1,8 @@
 import random
-from datetime import datetime, timezone
-
-from processing.mongo_client import get_db
+from datetime import UTC, datetime
 
 from data_generation.regions import UK_REGIONS
+from processing.mongo_client import get_db
 
 
 def generate_population_snapshot():
@@ -13,7 +12,7 @@ def generate_population_snapshot():
     db = get_db()
 
     # Temporary override for testing multi-date trends.
-    today = datetime.now(timezone.utc).date().isoformat()
+    today = datetime.now(UTC).date().isoformat()
 
     for region in UK_REGIONS:
         snapshot = {

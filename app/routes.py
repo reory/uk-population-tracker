@@ -1,5 +1,6 @@
 import plotly.express as px
 from flask import Blueprint, render_template
+
 from processing.map_regions import plot_percentage_change_map, plot_population_map
 from processing.mongo_client import collection
 from processing.summary import trend_summary
